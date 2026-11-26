@@ -1,0 +1,50 @@
+<group name="uav,mavlink,network,">
+  <rule id="100301" level="5">
+    <decoded_as>json</decoded_as>
+    <field name="id_resp_p">^14550$</field>
+    <field name="proto">^udp$</field>
+    <description>UAV MAVLink UDP Traffic Detected</description>
+    <group>uav,mavlink,network,</group>
+  </rule>
+  <rule id="100302" level="10">
+    <if_sid>100301</if_sid>
+    <field name="uav_rate_method">^zeek_conn_orig_pkts_over_duration_v1$</field>
+    <field name="uav_rate_eligible">^true$</field>
+    <field name="uav_rate_pps_floor" type="pcre2">^(?:[5-9][0-9]{2}|[1-9][0-9]{3,})$</field>
+    <description>UAV UDP high flow-average packet rate - suspected flooding</description>
+    <group>uav,mavlink,network,udp_rate_anomaly,</group>
+  </rule>
+  <rule id="100401" level="3">
+    <decoded_as>json</decoded_as>
+    <field name="uav_module">^module4_ml$</field>
+    <description>UAV research-trained ML inference batch observed</description>
+    <group>uav,ml_inference,</group>
+  </rule>
+  <rule id="100402" level="8">
+    <if_sid>100401</if_sid>
+    <field name="ml_prediction">^attack$</field>
+    <description>UAV research-trained ML model predicted attack - validation required</description>
+    <group>uav,ml_inference,ml_attack_prediction,</group>
+  </rule>
+
+  <rule id="100310" level="3">
+    <decoded_as>json</decoded_as><field name="uav_completion">^pcap_semantics_v1$</field>
+    <description>UAV actual PCAP semantic record observed</description><group>uav,pcap_review,</group>
+  </rule>
+  <rule id="100311" level="9">
+    <if_sid>100310</if_sid><field name="mavlink_id">^76$</field><field name="command">^21$</field><field name="udp_destination">^18570$</field>
+    <description>UAV landing command at PX4 ingress - operator validation required</description><group>uav,command_policy,</group>
+  </rule>
+  <rule id="100312" level="9">
+    <if_sid>100310</if_sid><field name="mavlink_id">^232$</field><field name="udp_destination">^18570$</field>
+    <description>UAV GPS_INPUT at PX4 command ingress - navigation input anomaly</description><group>uav,gps_input_policy,</group>
+  </rule>
+  <rule id="100313" level="9">
+    <if_sid>100310</if_sid><field name="mavlink_id">^76$</field><field name="command" type="pcre2">^(22|400)$</field><field name="udp_destination">^14561$</field><field name="udp_source" type="pcre2">^(?!14562$)[0-9]+$</field>
+    <description>UAV onboard arm or takeoff command from unexpected peer - possible lab replay</description><group>uav,onboard_command_policy,</group>
+  </rule>
+  <rule id="100314" level="10">
+    <if_sid>100310</if_sid><field name="udp_destination">^14550$</field><field name="empty_udp_count" type="pcre2">^[1-9][0-9]{2,}$</field>
+    <description>UAV capture contains at least 100 empty UDP datagrams - lab flood signature</description><group>uav,empty_udp_flood,</group>
+  </rule>
+</group>

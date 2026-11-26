@@ -1,0 +1,7 @@
+numpy==2.2.6
+pandas==2.2.3
+scipy==1.15.3
+dpkt==1.9.8
+scapy==2.6.1
+tqdm==4.67.1
+pymavlink==2.4.49

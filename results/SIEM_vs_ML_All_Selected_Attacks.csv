@@ -1,0 +1,7 @@
+Activity,SIEM result supported by evidence,ML practical result
+Normal telemetry,100301 visibility alert; fresh PX4 flow correlated end to end,Baseline and recovery aggregates predicted regular
+Eavesdropping,No dedicated observer-access detection demonstrated,No alert; passive observation has no malicious packet signature in these features
+Landing-command injection,26 Nov post-capture: 1 landing-command flag (100311); operator context required,One fully captured attack aggregate missed in focused evaluation
+GPS input injection,26 Nov post-capture: 14 GPS_INPUT flags (100312); legitimacy not established by packet alone,14 attack-bearing live aggregates missed; position change not established
+Recorded-command replay,26 Nov post-capture: 3 unexpected-peer command flags (100313); not a freshness proof,Live observed replay row missed; both fully captured replay command rows also missed
+Flooding,100302 verified on generated traffic; 26 Nov actual PCAPs: 3 empty-UDP signature flags (100314),117 attack-bearing live aggregates missed; application outage not established
