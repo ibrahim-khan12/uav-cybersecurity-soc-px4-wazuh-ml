@@ -1,0 +1,9 @@
+task,metric,reference_published_table_value,reproduced,difference_percentage_points,published_table,source
+multiclass,accuracy,0.99999,0.9990291888295616,-0.0960811170438558,Table 4,https://www.nature.com/articles/s41598-026-45063-6
+multiclass,precision_macro,0.99969,0.9538627642846595,-4.582723571534042,Table 4,https://www.nature.com/articles/s41598-026-45063-6
+multiclass,recall_macro,0.9994,0.956263406789724,-4.313659321027585,Table 4,https://www.nature.com/articles/s41598-026-45063-6
+multiclass,f1_macro,0.99955,0.9550135410737584,-4.45364589262417,Table 4,https://www.nature.com/articles/s41598-026-45063-6
+binary,accuracy,1.0,0.999996605555348,-0.0003394444651916,Table 5,https://www.nature.com/articles/s41598-026-45063-6
+binary,precision_macro,1.0,0.9999969973306267,-0.0003002669373142,Table 5,https://www.nature.com/articles/s41598-026-45063-6
+binary,recall_macro,1.0,0.9999960962356,-0.0003903764399959,Table 5,https://www.nature.com/articles/s41598-026-45063-6
+binary,f1_macro,1.0,0.9999965467709856,-0.0003453229014294,Table 5,https://www.nature.com/articles/s41598-026-45063-6
