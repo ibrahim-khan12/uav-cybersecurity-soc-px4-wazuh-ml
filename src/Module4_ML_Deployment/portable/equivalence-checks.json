@@ -1,0 +1,20 @@
+[
+  {
+    "model": "binary",
+    "samples": 2048,
+    "maximum_absolute_probability_error": 1.687538997430238e-14,
+    "prediction_disagreements": 0
+  },
+  {
+    "model": "multiclass",
+    "samples": 2048,
+    "maximum_absolute_probability_error": 1.1920928955078125e-06,
+    "prediction_disagreements": 0
+  },
+  {
+    "model": "binary_capture_separated",
+    "samples": 2048,
+    "maximum_absolute_probability_error": 0.0,
+    "prediction_disagreements": 0
+  }
+]
