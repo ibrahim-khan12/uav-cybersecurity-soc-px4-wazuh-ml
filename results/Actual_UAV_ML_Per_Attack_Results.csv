@@ -1,0 +1,10 @@
+evaluation,case,script_exit_code,captured_attack_packets,feature_rows,attack_bearing_rows,predicted_attack_rows,note
+live finite batches,baseline,,0,200,0,0,
+live finite batches,eavesdropping,0.0,0,200,0,0,Passive observation adds no attack-bearing packet
+live finite batches,command-injection,0.0,0,100,0,0,Command capture gap; see separate complete focused validation
+live finite batches,gps-spoofing,0.0,14,100,14,0,
+live finite batches,replay,-2.0,1,200,1,0,Full replay completed separately; initial live trial was interrupted after both commands were sent
+live finite batches,dos,124.0,1143,200,117,0,
+live finite batches,recovery,,0,200,0,0,
+post-capture focused slices,command-injection,0.0,1,50,1,0,Complete command messages captured; selected contiguous slices are not an unbiased prevalence estimate
+post-capture focused slices,replay,0.0,2,100,2,0,Complete command messages captured; selected contiguous slices are not an unbiased prevalence estimate
