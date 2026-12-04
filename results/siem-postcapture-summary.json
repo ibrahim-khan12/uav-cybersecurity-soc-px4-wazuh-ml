@@ -1,0 +1,23 @@
+{
+  "run_id": "completion-20261126T083330Z",
+  "scope": "post-capture actual attack PCAP evaluation; rules added 26 November",
+  "packet_derived_events": 47,
+  "actual_manager_alerts": 47,
+  "rule_counts": {
+    "100310": 26,
+    "100311": 1,
+    "100312": 14,
+    "100313": 3,
+    "100314": 3
+  },
+  "synthetic_events_used": false,
+  "attacks_rerun": false,
+  "limitations": [
+    "No network-only passive eavesdropping detection.",
+    "Arm/takeoff alert is unexpected peer policy, not independent proof of replay freshness.",
+    "Landing/GPS messages require operator context; legitimate uses can alert.",
+    "Empty UDP signature does not prove service denial."
+  ],
+  "indexed_alerts": 47,
+  "manager_indexer_exact_record_matches": 47
+}
