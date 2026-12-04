@@ -1,0 +1,12 @@
+{
+  "scope": "26 November receive-only PX4 verification",
+  "counts": {
+    "HEARTBEAT": 152,
+    "ATTITUDE": 167,
+    "GPS_RAW_INT": 153,
+    "GLOBAL_POSITION_INT": 150,
+    "RAW_IMU": 0,
+    "HIGHRES_IMU": 150
+  },
+  "limitation": "RAW_IMU unsupported by installed PX4; HIGHRES_IMU is a distinct message"
+}
